@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusto Italiano - Fine Italian Cuisine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#c41e3a',
+                        secondary: '#f8f0e3',
+                        accent: '#1c4c7b',
+                        dark: '#1f2937',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-secondary font-sans leading-normal tracking-normal">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-7">
+                    <div>
+                        <a href="#" class="flex items-center py-4">
+                            <span class="font-semibold text-accent text-2xl">Gusto Italiano</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="#" class="py-4 px-2 text-primary border-b-4 border-primary font-semibold">Home</a>
+                    <a href="#menu" class="py-4 px-2 text-gray-500 font-semibold hover:text-primary transition duration-300">Menu</a>
+                    <a href="#reservation" class="py-4 px-2 text-gray-500 font-semibold hover:text-primary transition duration-300">Reservations</a>
+                    <a href="#order" class="py-4 px-2 text-gray-500 font-semibold hover:text-primary transition duration-300">Order Online</a>
+                    <a href="#contact" class="py-4 px-2 text-gray-500 font-semibold hover:text-primary transition duration-300">Contact</a>
+                    <a href="#" class="py-2 px-4 bg-primary text-white font-semibold rounded-lg hover:bg-accent transition duration-300">Login</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="outline-none mobile-menu-button">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-cover bg-center h-screen" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80')">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">Gusto Italiano</h1>
+            <p class="text-xl md:text-2xl text-white mb-8">Authentic Italian Cuisine Delivered to Your Door</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#order" class="bg-primary hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">Order Now</a>
+                <a href="#reservation" class="bg-white hover:bg-gray-200 text-primary font-bold py-3 px-8 rounded-full text-lg transition duration-300">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Why Choose Us</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Experience the taste of Italy with our handcrafted dishes made from the finest ingredients</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-secondary p-6 rounded-lg text-center">
+                    <div class="text-primary text-5xl mb-4">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fresh Ingredients</h3>
+                    <p class="text-gray-600">We source the freshest ingredients daily to ensure the highest quality in every dish.</p>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg text-center">
+                    <div class="text-primary text-5xl mb-4">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fast Delivery</h3>
+                    <p class="text-gray-600">Get your food delivered hot and fresh in under 30 minutes or it's on us.</p>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg text-center">
+                    <div class="text-primary text-5xl mb-4">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Award Winning</h3>
+                    <p class="text-gray-600">Voted best Italian restaurant in the city for three consecutive years.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Our Menu</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our delicious selection of authentic Italian dishes</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center mb-8">
+                <button class="bg-primary text-white px-4 py-2 rounded-full mx-2 font-semibold">All</button>
+                <button class="bg-white text-dark px-4 py-2 rounded-full mx-2 font-semibold">Appetizers</button>
+                <button class="bg-white text-dark px-4 py-2 rounded-full mx-2 font-semibold">Main Course</button>
+                <button class="bg-white text-dark px-4 py-2 rounded-full mx-2 font-semibold">Pizza</button>
+                <button class="bg-white text-dark px-4 py-2 rounded-full mx-2 font-semibold">Desserts</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1567602901358-5ba00815eb15?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" alt="Margherita Pizza" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Margherita Pizza</h3>
+                            <span class="text-primary font-bold">$12.99</span>
+                        </div>
+                        <p class="text-gray-600">Classic pizza with tomato sauce, fresh mozzarella, and basil</p>
+                        <button class="mt-4 bg-primary text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=580&q=80" alt="Pasta Carbonara" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Pasta Carbonara</h3>
+                            <span class="text-primary font-bold">$14.99</span>
+                        </div>
+                        <p class="text-gray-600">Creamy pasta with eggs, cheese, pancetta, and black pepper</p>
+                        <button class="mt-4 bg-primary text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1516100882582-96c3a05fe590?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="Tiramisu" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Tiramisu</h3>
+                            <span class="text-primary font-bold">$7.99</span>
+                        </div>
+                        <p class="text-gray-600">Classic Italian dessert with coffee-soaked ladyfingers and mascarpone cream</p>
+                        <button class="mt-4 bg-primary text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-red-700 transition duration-300">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Make a Reservation</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Book your table now and experience our authentic Italian cuisine</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto bg-secondary p-8 rounded-lg">
+                <form>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="date">Date</label>
+                            <input type="date" id="date" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="time">Time</label>
+                            <input type="time" id="time" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="party">Party Size</label>
+                            <select id="party" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option>1 person</option>
+                                <option>2 people</option>
+                                <option>3 people</option>
+                                <option>4 people</option>
+                                <option>5+ people</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="name">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="email">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="phone">Phone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-gray-700 font-bold mb-2" for="special">Special Requests</label>
+                        <textarea id="special" rows="3" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <button type="submit" class="bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-red-700 transition duration-300">Book Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Order Section -->
+    <section id="order" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Order Online</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Get your favorite dishes delivered to your doorstep</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4">Delivery Information</h3>
+                        <form>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-bold mb-2" for="delivery-address">Delivery Address</label>
+                                <input type="text" id="delivery-address" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 font-bold mb-2" for="city">City</label>
+                                    <input type="text" id="city" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-bold mb-2" for="zip">ZIP Code</label>
+                                    <input type="text" id="zip" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-bold mb-2" for="delivery-time">Delivery Time</label>
+                                <select id="delivery-time" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option>ASAP (30-40 min)</option>
+                                    <option>In 1 hour</option>
+                                    <option>In 1.5 hours</option>
+                                    <option>In 2 hours</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4">Order Summary</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <div class="flex justify-between mb-2">
+                                <span>Margherita Pizza</span>
+                                <span>$12.99</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span>Pasta Carbonara</span>
+                                <span>$14.99</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span>Tiramisu</span>
+                                <span>$7.99</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span>Delivery Fee</span>
+                                <span>$2.99</span>
+                            </div>
+                            <hr class="my-2">
+                            <div class="flex justify-between font-bold">
+                                <span>Total</span>
+                                <span>$38.96</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-4">Payment Method</h3>
+                        <div class="mb-4">
+                            <div class="flex items-center mb-2">
+                                <input type="radio" id="credit-card" name="payment" class="mr-2">
+                                <label for="credit-card">Credit Card</label>
+                            </div>
+                            <div class="flex items-center mb-2">
+                                <input type="radio" id="paypal" name="payment" class="mr-2">
+                                <label for="paypal">PayPal</label>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <input type="radio" id="cash" name="payment" class="mr-2">
+                                <label for="cash">Cash on Delivery</label>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-full hover:bg-red-700 transition duration-300">Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">What Our Customers Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Don't just take our word for it - hear from our satisfied customers</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-secondary p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The best Italian food I've had outside of Italy! The pasta was perfectly cooked and the flavors were incredible."</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="John Doe" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">John Doe</h4>
+                            <p class="text-gray-500">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-secondary p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The delivery was incredibly fast and the food arrived hot and fresh. The pizza was absolutely delicious!"</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=399&q=80" alt="Jane Smith" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Jane Smith</h4>
+                            <p class="text-gray-500">Food Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-secondary p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I've been to many Italian restaurants, but Gusto Italiano stands out for its authentic flavors and excellent service."</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db1604?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="Michael Johnson" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Michael Johnson</h4>
+                            <p class="text-gray-500">Food Critic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4">Contact Us</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We'd love to hear from you! Get in touch with us</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div>
+                    <form>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-bold mb-2" for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-bold mb-2" for="contact-email">Email</label>
+                            <input type="email" id="contact-email" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-bold mb-2" for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" class="bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-red-700 transition duration-300">Send Message</button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">Visit Us</h3>
+                        <div class="flex items-start mb-4">
+                            <div class="text-primary text-xl mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Address</h4>
+                                <p class="text-gray-600">123 Pasta Street, Milano District, Food City 10001</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <div class="text-primary text-xl mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Phone</h4>
+                                <p class="text-gray-600">(123) 456-7890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <div class="text-primary text-xl mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-gray-600">info@gustoitaliano.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <div class="text-primary text-xl mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Opening Hours</h4>
+                                <p class="text-gray-600">Mon-Thu: 11:00 AM - 10:00 PM</p>
+                                <p class="text-gray-600">Fri-Sat: 11:00 AM - 11:00 PM</p>
+                                <p class="text-gray-600">Sun: 12:00 PM - 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Gusto Italiano</h3>
+                    <p class="text-gray-400">Serving authentic Italian cuisine since 2005. Experience the taste of Italy with our handcrafted dishes.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li class="mb-2"><a href="#menu" class="text-gray-400 hover:text-white transition duration-300">Menu</a></li>
+                        <li class="mb-2"><a href="#reservation" class="text-gray-400 hover:text-white transition duration-300">Reservations</a></li>
+                        <li class="mb-2"><a href="#order" class="text-gray-400 hover:text-white transition duration-300">Order Online</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                    <p class="text-gray-400 mb-2">123 Pasta Street, Food City</p>
+                    <p class="text-gray-400 mb-2">Phone: (123) 456-7890</p>
+                    <p class="text-gray-400">Email: info@gustoitaliano.com</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-bold mb-2">Subscribe to Newsletter</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-dark w-full">
+                            <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-red-700 transition duration-300">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Gusto Italiano. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Back to top button
+        const backToTopButton = document.getElementById("backToTop");
+        
+        window.addEventListener("scroll", () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove("hidden");
+            } else {
+                backToTopButton.classList.add("hidden");
+            }
+        });
+        
+        backToTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector(".mobile-menu-button");
+        const mobileMenu = document.querySelector(".mobile-menu");
+        
+        mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    </script>
+</body>
+</html>
